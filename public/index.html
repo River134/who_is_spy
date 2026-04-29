@@ -637,7 +637,6 @@
 
             <div id="playerScreen" class="screen">
                 <div class="player-view">
-                    <div class="role-badge" id="playerRoleBadge"></div>
                     <div class="player-number" id="playerNumber" style="font-size: 48px; font-weight: bold; color: #667eea; margin-bottom: 20px;"></div>
 
                     <div class="word-card" id="playerWordCard">
@@ -923,29 +922,20 @@
 
                 document.getElementById('playerNumber').textContent = data.number + '号';
 
-                const roleBadge = document.getElementById('playerRoleBadge');
                 const wordCard = document.getElementById('playerWordCard');
                 const word = document.getElementById('playerWord');
                 const tip = document.getElementById('playerTip');
 
+                word.textContent = data.word;
+                wordCard.className = 'word-card';
+
                 if (data.role === 'civilian') {
-                    roleBadge.className = 'role-badge civilian';
-                    roleBadge.textContent = '👤 平民';
-                    wordCard.className = 'word-card';
-                    word.textContent = data.word;
-                    tip.innerHTML = '<strong>💡 提示：</strong>你的词语是平民词，不要直接说出来哦！';
+                    tip.innerHTML = '<strong>💡 提示：</strong>这是你的词语，记得藏好哦！';
                 } else if (data.role === 'spy') {
-                    roleBadge.className = 'role-badge spy';
-                    roleBadge.textContent = '🕵️ 卧底';
-                    wordCard.className = 'word-card';
-                    word.textContent = data.word;
-                    tip.innerHTML = '<strong>💡 提示：</strong>你是卧底！你的词语和平民不同，要小心隐藏！';
+                    tip.innerHTML = '<strong>💡 提示：</strong>这是你的词语，记得藏好哦！';
                 } else {
-                    roleBadge.className = 'role-badge whiteboard';
-                    roleBadge.textContent = '📝 白板';
                     wordCard.className = 'word-card whiteboard';
-                    word.textContent = '???';
-                    tip.innerHTML = '<strong>💡 提示：</strong>你是白板，你不知道任何词语～';
+                    tip.innerHTML = '<strong>💡 提示：</strong>这是你的身份～';
                 }
 
             } catch (error) {
